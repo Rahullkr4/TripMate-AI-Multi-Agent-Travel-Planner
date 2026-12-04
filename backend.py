@@ -1,4 +1,5 @@
-import os 
+
+import os
 import certifi
 from dotenv import load_dotenv
 
@@ -27,12 +28,16 @@ from tools.tavily_tool import tavily_search
 from tools.flight_tool import search_flights
 
 
+# =========================
+# Database Configuration
+# =========================
+
 def get_database_url():
     database_url = os.getenv("DATABASE_URL")
 
     if not database_url:
         raise ValueError(
-            "DATABASE_URL is missing. Please add your Render PostgreSQL External Database URL to .env"
+            "DATABASE_URL is missing. Please add it to your environment variables."
         )
 
     if "sslmode=" not in database_url:
@@ -42,18 +47,26 @@ def get_database_url():
     return database_url
 
 
+# =========================
+# Groq Configuration
+# =========================
+
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
 if not GROQ_API_KEY:
-    raise ValueError("GROQ_API_KEY is missing. Please add it to your .env file.")
+    raise ValueError(
+        "GROQ_API_KEY is missing. Please add it to your environment variables."
+    )
 
 
 # =========================
-# LLM
+# LLM - Updated Model
 # =========================
 
 llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    api_key=GROQ_API_KEY
+    model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+    api_key=GROQ_API_KEY,
+    temperature=0.3
 )
 
 
@@ -87,7 +100,6 @@ def flight_agent(state: TravelState):
     }
 
 
-
 # =========================
 # Hotel Agent
 # =========================
@@ -103,8 +115,6 @@ def hotel_agent(state: TravelState):
         ],
         "llm_calls": state.get("llm_calls", 0) + 1
     }
-
-
 
 
 # =========================
@@ -128,7 +138,9 @@ Make the itinerary practical, budget-aware, and easy to follow.
 """
 
     response = llm.invoke([
-        SystemMessage(content="You are an expert travel planner."),
+        SystemMessage(
+            content="You are an expert travel planner."
+        ),
         HumanMessage(content=prompt)
     ])
 
@@ -137,7 +149,6 @@ Make the itinerary practical, budget-aware, and easy to follow.
         "messages": [response],
         "llm_calls": state.get("llm_calls", 0) + 1
     }
-
 
 
 # =========================
@@ -173,10 +184,14 @@ Important:
 - Be clear and practical.
 - Mention that live flight API may not provide ticket prices if pricing is unavailable.
 - Keep the response useful for real travel planning.
+- Do not invent live flight prices or hotel availability.
+- Clearly label estimated costs.
 """
 
     response = llm.invoke([
-        SystemMessage(content="You are a professional AI travel booking assistant."),
+        SystemMessage(
+            content="You are a professional AI travel planning assistant."
+        ),
         HumanMessage(content=final_prompt)
     ])
 
@@ -207,6 +222,7 @@ graph.add_edge("final_agent", END)
 # =========================
 # PostgreSQL Checkpointer
 # =========================
+
 DATABASE_URL = get_database_url()
 
 _conn = psycopg.connect(
@@ -218,15 +234,19 @@ _conn = psycopg.connect(
 checkpointer = PostgresSaver(_conn)
 checkpointer.setup()
 
-travel_graph = graph.compile(checkpointer=checkpointer)
-
+travel_graph = graph.compile(
+    checkpointer=checkpointer
+)
 
 
 # =========================
 # Function for FastAPI
 # =========================
 
-def run_travel_agent(user_input: str, thread_id: str | None = None):
+def run_travel_agent(
+    user_input: str,
+    thread_id: str | None = None
+):
     if not thread_id:
         thread_id = f"user_{uuid.uuid4().hex}"
 
