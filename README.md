@@ -126,6 +126,20 @@ Contributions are welcome. If you want to improve the app, add new travel featur
 3. Make your changes
 4. Open a pull request
 
-## Acknowledgments
+## 🌟 About
 
-This project is built with the help of modern LLM tooling and travel APIs, and it is intended as a practical example of combining LangGraph agents with real-world applications.
+Hi there! I'm **Rahul Kumar**, an aspiring AI Engineer, Data Analyst, and Data Engineer with a passion for Artificial Intelligence, Generative AI, and data-driven technologies.
+
+I enjoy exploring Python, SQL, LangChain, LangGraph, Large Language Models (LLMs), and Retrieval-Augmented Generation (RAG) to understand intelligent systems and solve real-world problems.
+
+This project reflects my commitment to continuous learning and exploring modern AI technologies, intelligent automation, and industry best practices.
+
+I'm currently focused on strengthening my technical skills, building practical portfolio projects, and preparing for opportunities in Artificial Intelligence, Generative AI, and Data Engineering.
+
+### 🔗 Connect With Me
+
+- **GitHub:** [Rahullkr4](https://github.com/Rahullkr4)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
