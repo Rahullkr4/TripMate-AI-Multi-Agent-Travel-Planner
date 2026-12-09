@@ -19,9 +19,7 @@ LangChain, Groq, and FastAPI.
 
 🌐 **Live Application:** [Launch TripMate AI](https://tripmate-ai-multi-agent-travel-planner-7u9s.onrender.com)
 
-### Interface redesign
 
-The new TripMate interface features a cinematic mountain hero, editorial typography, a destination gallery, a structured travel planning form, and a dedicated itinerary workspace.
 
 [View the redesigned frontend branch](https://github.com/Rahullkr4/TripMate-AI-Multi-Agent-Travel-Planner/tree/editorial-redesign)
 
@@ -29,7 +27,7 @@ The redesign is maintained separately until deployment is verified.
 
 ![TripMate homepage design preview](docs/Screenshot_9-12-2026_211242_tripmate-itinerary--3lkf9fju.preview.emergentagent.com.jpeg)
 
-![TripMate travel planning and destination gallery design preview](docs/Screenshot_9-12-2026_211246_tripmate-itinerary--3lkf9fju.preview.emergentagent.com.jpeg)
+
 
 ## 📌 Project Overview
 
