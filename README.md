@@ -13,7 +13,11 @@ natural language travel requests into personalized itineraries,
 flight suggestions, and hotel recommendations using LangGraph,
 LangChain, Groq, and FastAPI.
 
----
+## 🚀 Live Demo
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_TripMate_AI-2EA44F?style=for-the-badge&logo=render&logoColor=white)](https://tripmate-ai-multi-agent-travel-planner-7u9s.onrender.com)
+
+🌐 **Live Application:** [Launch TripMate AI](https://tripmate-ai-multi-agent-travel-planner-7u9s.onrender.com)
 
 ## 📌 Project Overview
 
