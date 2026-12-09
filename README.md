@@ -19,6 +19,8 @@ LangChain, Groq, and FastAPI.
 
 🌐 **Live Application:** [Launch TripMate AI](https://tripmate-ai-multi-agent-travel-planner-7u9s.onrender.com)
 
+![TripMate AI travel planner interface](docs/tripmate-demo.png)
+
 ## 📌 Project Overview
 
 Travel planning often involves searching across multiple websites,
