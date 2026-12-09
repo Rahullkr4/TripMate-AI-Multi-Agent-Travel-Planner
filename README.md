@@ -21,10 +21,6 @@ LangChain, Groq, and FastAPI.
 
 
 
-[View the redesigned frontend branch](https://github.com/Rahullkr4/TripMate-AI-Multi-Agent-Travel-Planner/tree/editorial-redesign)
-
-The redesign is maintained separately until deployment is verified.
-
 ![TripMate homepage design preview](docs/Screenshot_9-12-2026_211242_tripmate-itinerary--3lkf9fju.preview.emergentagent.com.jpeg)
 
 
