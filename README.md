@@ -27,7 +27,9 @@ The new TripMate interface features a cinematic mountain hero, editorial typogra
 
 The redesign is maintained separately until deployment is verified.
 
-![Previous TripMate interface](docs/tripmate-demo.png)
+![TripMate homepage design preview](docs/Screenshot_9-12-2026_211242_tripmate-itinerary--3lkf9fju.preview.emergentagent.com.jpeg)
+
+![TripMate travel planning and destination gallery design preview](docs/Screenshot_9-12-2026_211246_tripmate-itinerary--3lkf9fju.preview.emergentagent.com.jpeg)
 
 ## 📌 Project Overview
 
